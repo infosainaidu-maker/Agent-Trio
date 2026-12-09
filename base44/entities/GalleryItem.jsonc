@@ -1,0 +1,85 @@
+{
+  "name": "GalleryItem",
+  "type": "object",
+  "properties": {
+    "event_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "media_type": {
+      "type": "string",
+      "enum": [
+        "Photo",
+        "Video"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ],
+      "default": "Photo"
+    },
+    "file_uri": {
+      "type": "string",
+      "description": "Private storage uri of the uploaded photo or video"
+    },
+    "taken_at": {
+      "type": "string",
+      "description": "Time of day the moment happened, 24h e.g. 14:30"
+    },
+    "tag": {
+      "type": "string",
+      "description": "Moment label, e.g. Opening ceremony"
+    },
+    "caption": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "event_id",
+    "title",
+    "file_uri"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "name": "ScheduleItem",
+  "type": "object",
+  "properties": {
+    "event_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "start_time": {
+      "type": "string"
+    },
+    "end_time": {
+      "type": "string"
+    },
+    "owner": {
+      "type": "string"
+    },
+    "resources": {
+      "type": "string"
+    },
+    "dependencies": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "Session",
+        "Break",
+        "Transition",
+        "Setup",
+        "Teardown"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "gray",
+        "purple",
+        "yellow"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    },
+    "calendar_event_id": {
+      "type": "string",
+      "description": "Google Calendar event id for this timetable block"
+    }
+  },
+  "required": [
+    "event_id",
+    "title",
+    "start_time",
+    "end_time"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

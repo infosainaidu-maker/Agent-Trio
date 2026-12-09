@@ -1,0 +1,88 @@
+{
+  "name": "AgentMessage",
+  "type": "object",
+  "properties": {
+    "event_id": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "agent": {
+      "type": "string",
+      "enum": [
+        "Mastermind",
+        "Workhorse",
+        "Devil's Advocate",
+        "System"
+      ],
+      "enumColors": [
+        "purple",
+        "blue",
+        "red",
+        "gray"
+      ]
+    },
+    "phase": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "content": {
+      "type": "string"
+    },
+    "attempt": {
+      "type": "number"
+    },
+    "payload_json": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "event_id",
+    "agent",
+    "title"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
