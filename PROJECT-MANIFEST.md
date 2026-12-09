@@ -1,0 +1,233 @@
+# Agent Trio — project source
+
+Generated 2026-12-09 07:20 UTC
+211 files · 673 KB
+
+## project root (11)
+- AGENTS.md
+- CLAUDE.md
+- components.json
+- eslint.config.js
+- jsconfig.json
+- package.json
+- postcss.config.js
+- README.md
+- tailwind.config.js
+- vite.config.js
+- wrangler.jsonc
+
+## base44 (1)
+- base44/config.jsonc
+
+## base44/entities (15)
+- base44/entities/AgentMessage.jsonc
+- base44/entities/AgentRun.jsonc
+- base44/entities/AppNotification.jsonc
+- base44/entities/BudgetLine.jsonc
+- base44/entities/EventPlan.jsonc
+- base44/entities/EventResource.jsonc
+- base44/entities/Expense.jsonc
+- base44/entities/GalleryItem.jsonc
+- base44/entities/Guest.jsonc
+- base44/entities/ScheduleItem.jsonc
+- base44/entities/TaskItem.jsonc
+- base44/entities/TeamMember.jsonc
+- base44/entities/User.jsonc
+- base44/entities/ValidationIssue.jsonc
+- base44/entities/VenueOption.jsonc
+
+## src/api (1)
+- src/api/base44Client.js
+
+## src/components (128)
+- src/components/agents/ActivityFeed.jsx
+- src/components/agents/AgentCard.jsx
+- src/components/agents/AgentFlow.jsx
+- src/components/agents/AgentWorkspace.jsx
+- src/components/auth/AuthGate.jsx
+- src/components/auth/AuthLayout.jsx
+- src/components/auth/ConsentPage.jsx
+- src/components/auth/ForgotPasswordPage.jsx
+- src/components/auth/GoogleIcon.jsx
+- src/components/auth/LoginPage.jsx
+- src/components/auth/MfaFlow.jsx
+- src/components/auth/MfaManage.jsx
+- src/components/auth/MfaMethodSetup.jsx
+- src/components/auth/MfaPage.jsx
+- src/components/auth/MfaParts.jsx
+- src/components/auth/parts.jsx
+- src/components/auth/RegisterPage.jsx
+- src/components/auth/ResetPasswordPage.jsx
+- src/components/auth/UserNotRegistered.jsx
+- src/components/budget/BudgetPage.jsx
+- src/components/calendar/CalendarConnectionCard.jsx
+- src/components/calendar/CalendarConnectPrompt.jsx
+- src/components/calendar/CalendarSyncPage.jsx
+- src/components/calendar/ReminderPicker.jsx
+- src/components/calendar/SyncStatusList.jsx
+- src/components/common/AdminOnly.jsx
+- src/components/common/EmptyState.jsx
+- src/components/common/EventCountdown.jsx
+- src/components/common/PageHeader.jsx
+- src/components/common/ReadinessRing.jsx
+- src/components/common/StatTile.jsx
+- src/components/dashboard/Dashboard.jsx
+- src/components/dashboard/HeroBanner.jsx
+- src/components/DefaultCatchBoundary.jsx
+- src/components/events/ContactsCard.jsx
+- src/components/events/EditEventDialog.jsx
+- src/components/events/EventCard.jsx
+- src/components/events/EventForm.jsx
+- src/components/events/EventLayout.jsx
+- src/components/events/EventOverview.jsx
+- src/components/events/EventsList.jsx
+- src/components/export/ProjectExportPage.jsx
+- src/components/export/ProjectFileList.jsx
+- src/components/gallery/GalleryLightbox.jsx
+- src/components/gallery/GalleryPage.jsx
+- src/components/gallery/GalleryTile.jsx
+- src/components/gallery/GalleryUploadDialog.jsx
+- src/components/guests/GuestsPage.jsx
+- src/components/lab/AdvisoryPanel.jsx
+- src/components/lab/LabPage.jsx
+- src/components/lab/RiskRadar.jsx
+- src/components/lab/VenueComparison.jsx
+- src/components/layout/AppShell.jsx
+- src/components/layout/GlobalSearch.jsx
+- src/components/layout/NotificationsMenu.jsx
+- src/components/layout/ProfileMenu.jsx
+- src/components/layout/SidebarNav.jsx
+- src/components/layout/ThemeToggle.jsx
+- src/components/layout/TopBar.jsx
+- src/components/NotFound.jsx
+- src/components/poster/FeaturePoster.jsx
+- src/components/poster/FeaturePosterPage.jsx
+- src/components/poster/PosterLogo.jsx
+- src/components/reports/EventPoster.jsx
+- src/components/reports/PosterExport.jsx
+- src/components/reports/ReportsPage.jsx
+- src/components/resources/ResourceDialog.jsx
+- src/components/resources/ResourcesPage.jsx
+- src/components/schedule/SchedulePage.jsx
+- src/components/settings/SettingsPage.jsx
+- src/components/studio/StudioPage.jsx
+- src/components/tasks/TasksPage.jsx
+- src/components/team/TeamPage.jsx
+- src/components/theme-provider.jsx
+- src/components/ui/accordion.jsx
+- src/components/ui/alert-dialog.jsx
+- src/components/ui/alert.jsx
+- src/components/ui/aspect-ratio.jsx
+- src/components/ui/avatar.jsx
+- src/components/ui/badge.jsx
+- src/components/ui/breadcrumb.jsx
+- src/components/ui/button.jsx
+- src/components/ui/calendar.jsx
+- src/components/ui/card.jsx
+- src/components/ui/carousel.jsx
+- src/components/ui/chart.jsx
+- src/components/ui/checkbox.jsx
+- src/components/ui/collapsible.jsx
+- src/components/ui/command.jsx
+- src/components/ui/context-menu.jsx
+- src/components/ui/dialog.jsx
+- src/components/ui/drawer.jsx
+- src/components/ui/dropdown-menu.jsx
+- src/components/ui/form.jsx
+- src/components/ui/hover-card.jsx
+- src/components/ui/image-helpers.js
+- src/components/ui/image.jsx
+- src/components/ui/input-otp.jsx
+- src/components/ui/input.jsx
+- src/components/ui/label.jsx
+- src/components/ui/menubar.jsx
+- src/components/ui/navigation-menu.jsx
+- src/components/ui/pagination.jsx
+- src/components/ui/popover.jsx
+- src/components/ui/progress.jsx
+- src/components/ui/radio-group.jsx
+- src/components/ui/resizable.jsx
+- src/components/ui/responsive-image.jsx
+- src/components/ui/scroll-area.jsx
+- src/components/ui/select.jsx
+- src/components/ui/separator.jsx
+- src/components/ui/sheet.jsx
+- src/components/ui/sidebar.jsx
+- src/components/ui/skeleton.jsx
+- src/components/ui/slider.jsx
+- src/components/ui/sonner.jsx
+- src/components/ui/switch.jsx
+- src/components/ui/table.jsx
+- src/components/ui/tabs.jsx
+- src/components/ui/textarea.jsx
+- src/components/ui/toast.jsx
+- src/components/ui/toaster.jsx
+- src/components/ui/toggle-group.jsx
+- src/components/ui/toggle.jsx
+- src/components/ui/tooltip.jsx
+- src/components/ui/use-responsive-image.jsx
+- src/components/ui/use-toast.jsx
+- src/components/workspace/WorkspaceHub.jsx
+
+## src/hooks (3)
+- src/hooks/use-mobile.jsx
+- src/hooks/use-size.jsx
+- src/hooks/useEventData.jsx
+
+## src (4)
+- src/index.css
+- src/router.jsx
+- src/server.js
+- src/start.js
+
+## src/lib (20)
+- src/lib/app-params.js
+- src/lib/auth-middleware.js
+- src/lib/AuthContext.jsx
+- src/lib/authMfa.js
+- src/lib/authMfaFlow.js
+- src/lib/authReturnTo.js
+- src/lib/calendarSync.js
+- src/lib/currency.js
+- src/lib/error-capture.js
+- src/lib/eventTime.js
+- src/lib/exports.js
+- src/lib/featurePosterData.js
+- src/lib/posterRender.js
+- src/lib/posterStyles.js
+- src/lib/query-client.js
+- src/lib/readiness.js
+- src/lib/server-fns.js
+- src/lib/useSignedMedia.js
+- src/lib/utils.js
+- src/lib/zip.js
+
+## src/routes (28)
+- src/routes/__root.jsx
+- src/routes/_authed.jsx
+- src/routes/_authed/app-poster.jsx
+- src/routes/_authed/events.$eventId.agents.jsx
+- src/routes/_authed/events.$eventId.budget.jsx
+- src/routes/_authed/events.$eventId.calendar.jsx
+- src/routes/_authed/events.$eventId.gallery.jsx
+- src/routes/_authed/events.$eventId.guests.jsx
+- src/routes/_authed/events.$eventId.index.jsx
+- src/routes/_authed/events.$eventId.jsx
+- src/routes/_authed/events.$eventId.lab.jsx
+- src/routes/_authed/events.$eventId.reports.jsx
+- src/routes/_authed/events.$eventId.resources.jsx
+- src/routes/_authed/events.$eventId.schedule.jsx
+- src/routes/_authed/events.$eventId.studio.jsx
+- src/routes/_authed/events.$eventId.tasks.jsx
+- src/routes/_authed/events.$eventId.team.jsx
+- src/routes/_authed/events.index.jsx
+- src/routes/_authed/events.new.jsx
+- src/routes/_authed/export-project.jsx
+- src/routes/_authed/index.jsx
+- src/routes/_authed/settings.jsx
+- src/routes/_authed/workspace.jsx
+- src/routes/forgot-password.jsx
+- src/routes/login.jsx
+- src/routes/mfa.jsx
+- src/routes/register.jsx
+- src/routes/reset-password.jsx
